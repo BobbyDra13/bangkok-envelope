@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plot feasibility · Bangkok ย.10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="app">
+      <main id="stage">
+        <div id="map"></div>
+        <div class="map-tools">
+          <div class="seg" id="base-seg"><button data-base="street" class="on">Map</button><button data-base="sat">Satellite</button></div>
+          <button id="btn-fit">Fit view</button>
+        </div>
+        <div id="toast" hidden></div>
+      </main>
+
+      <aside id="panel">
+        <header class="masthead">
+          <p class="kicker">Plot feasibility · Bangkok</p>
+          <h1>What can be built on this plot?</h1>
+          <p class="lede">Zone ย.10, high-density residential, under the Bangkok Comprehensive Plan 2013 and the building control regulations.</p>
+        </header>
+
+        <section>
+          <h2><span class="no">01</span> Plot <span id="plot-area" class="figure"></span></h2>
+          <div class="actions">
+            <button id="btn-draw" class="primary">Draw a plot</button>
+            <button id="btn-test">Test plot, Soi 31</button>
+          </div>
+          <p class="help">Drag a yellow corner to reshape the plot. Click an edge dot to choose the side that faces the road (shown in blue).</p>
+          <p id="zone-note" class="source"></p>
+        </section>
+
+        <section>
+          <h2><span class="no">02</span> Road</h2>
+          <p id="road-src" class="help"></p>
+          <label class="field"><span>Right-of-way width (เขตทาง)</span>
+            <div class="range"><input id="road-width" type="range" min="4" max="60" step="0.5" /><input id="road-width-num" type="number" min="2" max="80" step="0.5" /><span class="unit">m</span></div>
+          </label>
+          <label class="check"><input id="near-station" type="checkbox" /> <span id="station-text"></span></label>
+        </section>
+
+        <section>
+          <h2><span class="no">03</span> Building</h2>
+          <div class="seg" id="type-seg"><button data-type="condo">Condominium</button><button data-type="hotel">Hotel</button><button data-type="office">Office</button></div>
+          <label class="field"><span>Floor-area bonus claimed <b id="bonus-val" class="mono"></b></span>
+            <input id="bonus" type="range" min="0" max="20" step="1" />
+          </label>
+          <p class="help">For affordable housing (ข้อ 52), rainwater retention (ข้อ 55) or a green-building rating (ข้อ 56). The total is capped at 20% (ข้อ 57). The open-space and parking bonuses (ข้อ 53–54) apply to public buildings only.</p>
+        </section>
+
+        <section>
+          <h2><span class="no">04</span> Rules that apply
+            <span class="seg small" id="env-seg"><button data-env="high">High-rise</button><button data-env="low">Under 23 m</button></span>
+          </h2>
+          <div id="rules"></div>
+        </section>
+
+        <section>
+          <h2><span class="no">05</span> Concept designs</h2>
+          <div id="design-tabs" class="tabs"></div>
+          <div id="design-body"></div>
+        </section>
+
+        <footer class="colophon">
+          <p><b>Law.</b> Bangkok Comprehensive Plan B.E. 2556 (Royal Gazette, 16 May 2013); Ministerial Regulations 55 and 33 under the Building Control Act. Bangkok's 2001 building ordinance is not used, because it hasn't been verified against the official text.</p>
+          <p><b>Site data.</b> <span id="ctx-src">Loading…</span>. Lighter buildings have estimated heights.</p>
+          <p>This is a feasibility study, not a permit check. Each result lists its assumptions.</p>
+        </footer>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
